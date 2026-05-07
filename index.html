@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean Dreams</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#063b5c,#0b6f8f,#b8f3ff);
+color:white;
+overflow-x:hidden;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#dffbff;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:22px;
+font-size:17px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#b8f3ff;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+background:
+linear-gradient(rgba(0,50,80,0.35),rgba(0,50,80,0.45)),
+url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:78px;
+margin-bottom:20px;
+text-shadow:0 0 25px #7eeeff;
+animation:fadeUp 1.2s ease;
+}
+
+.hero p{
+font-size:22px;
+line-height:1.7;
+max-width:780px;
+margin:auto;
+color:#e8fbff;
+animation:fadeUp 1.6s ease;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:15px 35px;
+border-radius:40px;
+background:#dffbff;
+color:#06445f;
+font-weight:bold;
+text-decoration:none;
+transition:0.3s;
+}
+
+.btn:hover{
+background:white;
+transform:translateY(-5px);
+}
+
+section{
+padding:90px 8%;
+}
+
+.title{
+text-align:center;
+font-size:45px;
+margin-bottom:20px;
+color:#e8fbff;
+text-shadow:0 0 12px #7eeeff;
+}
+
+.subtitle{
+text-align:center;
+max-width:760px;
+margin:0 auto 50px;
+font-size:18px;
+line-height:1.7;
+color:#e4fbff;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.16);
+padding:30px;
+border-radius:25px;
+text-align:center;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:rgba(255,255,255,0.23);
+}
+
+.card h3{
+font-size:25px;
+margin-bottom:15px;
+color:#dffbff;
+}
+
+.card p{
+line-height:1.7;
+color:#f0fdff;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:25px;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(0,0,0,0.22);
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.wave-section{
+background:rgba(255,255,255,0.08);
+position:relative;
+overflow:hidden;
+}
+
+.journal-box{
+max-width:750px;
+margin:auto;
+background:rgba(255,255,255,0.15);
+padding:35px;
+border-radius:25px;
+backdrop-filter:blur(10px);
+}
+
+textarea{
+width:100%;
+height:180px;
+padding:20px;
+border:none;
+outline:none;
+border-radius:20px;
+font-size:17px;
+resize:none;
+background:#f0fdff;
+color:#06445f;
+}
+
+button{
+margin-top:20px;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:#dffbff;
+color:#06445f;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:white;
+transform:translateY(-3px);
+}
+
+.breath-box{
+text-align:center;
+max-width:620px;
+margin:auto;
+background:rgba(255,255,255,0.16);
+padding:50px;
+border-radius:30px;
+}
+
+.circle{
+width:170px;
+height:170px;
+border-radius:50%;
+background:rgba(223,251,255,0.8);
+margin:30px auto;
+box-shadow:0 0 30px #7eeeff;
+animation:breathe 5s infinite ease-in-out;
+}
+
+footer{
+text-align:center;
+padding:35px;
+background:rgba(0,0,0,0.25);
+color:#e4fbff;
+}
+
+.bubble{
+position:fixed;
+bottom:-80px;
+width:20px;
+height:20px;
+background:rgba(255,255,255,0.45);
+border-radius:50%;
+animation:floatUp 9s infinite ease-in;
+z-index:-1;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+@keyframes breathe{
+0%,100%{
+transform:scale(0.85);
+}
+50%{
+transform:scale(1.15);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:48px;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav a{
+margin:8px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">🌊 Ocean Dreams</div>
+
+<div>
+<a href="#about">About</a>
+<a href="#gallery">Gallery</a>
+<a href="#calm">Calm</a>
+<a href="#journal">Journal</a>
+<a href="#visit">Visit</a>
+</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Ocean Dreams</h1>
+
+<p>
+A peaceful ocean-inspired website made for calm minds, soft waves,
+blue skies, relaxing thoughts, and dreamy seaside energy.
+</p>
+
+<a href="#about" class="btn">Enter the Waves</a>
+</div>
+</section>
+
+<section id="about">
+
+<h2 class="title">Welcome to the Ocean</h2>
+
+<p class="subtitle">
+Ocean Dreams is a relaxing digital escape where you can breathe,
+reflect, feel calm, and enjoy the peaceful beauty of the sea.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌊 Soft Waves</h3>
+<p>Feel the calm rhythm of ocean waves and peaceful blue energy.</p>
+</div>
+
+<div class="card">
+<h3>🐚 Sea Treasures</h3>
+<p>Discover shells, pearls, sea glass, and little coastal details.</p>
+</div>
+
+<div class="card">
+<h3>☀️ Golden Sunset</h3>
+<p>Enjoy warm beach sunsets and soft glowing ocean light.</p>
+</div>
+
+<div class="card">
+<h3>🧘 Calm Mind</h3>
+<p>A gentle space to relax, breathe, write, and reset your mood.</p>
+</div>
+
+</div>
+</section>
+
+<section class="wave-section">
+
+<h2 class="title">Ocean Mood Cards</h2>
+
+<p class="subtitle">
+Choose your ocean mood for today.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>💙 Peaceful</h3>
+<p>For days when you want quiet, comfort, and soft thoughts.</p>
+</div>
+
+<div class="card">
+<h3>🌅 Hopeful</h3>
+<p>For mornings that feel like a new beginning.</p>
+</div>
+
+<div class="card">
+<h3>🐬 Free</h3>
+<p>For moments when you want to let go and breathe deeply.</p>
+</div>
+
+<div class="card">
+<h3>✨ Dreamy</h3>
+<p>For nights filled with stars, waves, and imagination.</p>
+</div>
+
+</div>
+</section>
+
+<section id="gallery">
+
+<h2 class="title">Ocean Gallery</h2>
+
+<p class="subtitle">
+Blue water, seashells, beaches, and dreamy coastal views.
+</p>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80">
+
+</div>
+</section>
+
+<section id="calm">
+
+<h2 class="title">Ocean Breathing</h2>
+
+<p class="subtitle">
+Watch the circle slowly grow and shrink. Breathe in, breathe out.
+</p>
+
+<div class="breath-box">
+<h3>Relax With the Waves</h3>
+<div class="circle"></div>
+<p>Breathe in as the circle grows. Breathe out as it becomes smaller.</p>
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">Sea Playlist</h2>
+
+<p class="subtitle">
+Soft sounds for relaxing, studying, or dreaming.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>🎧 Ocean Rain</h3>
+<p>Gentle rain mixed with soft ocean waves.</p>
+</div>
+
+<div class="card">
+<h3>🌙 Night Waves</h3>
+<p>Slow beach sounds for peaceful sleep and journaling.</p>
+</div>
+
+<div class="card">
+<h3>☁️ Blue Lofi</h3>
+<p>Relaxing lo-fi beats with coastal summer energy.</p>
+</div>
+
+</div>
+</section>
+
+<section id="journal">
+
+<h2 class="title">Ocean Journal</h2>
+
+<p class="subtitle">
+Write your thoughts and let the waves carry stress away.
+</p>
+
+<div class="journal-box">
+<textarea id="note" placeholder="Write your ocean thoughts, dreams, goals, or feelings here..."></textarea>
+<button onclick="saveNote()">Save My Ocean Note</button>
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">Ocean Quotes</h2>
+
+<p class="subtitle">
+Tiny reminders from the sea.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌊</h3>
+<p>"You are allowed to move at your own pace."</p>
+</div>
+
+<div class="card">
+<h3>🐚</h3>
+<p>"Even small waves can shape the shore."</p>
+</div>
+
+<div class="card">
+<h3>☀️</h3>
+<p>"Every sunset brings a soft new beginning."</p>
+</div>
+
+<div class="card">
+<h3>💙</h3>
+<p>"Breathe. You are doing better than you think."</p>
+</div>
+
+</div>
+</section>
+
+<section id="visit">
+
+<h2 class="title">Visit Ocean Dreams</h2>
+
+<p class="subtitle">
+A calm imaginary seaside place for dreamers, students, artists, and peaceful hearts.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>📍 Location</h3>
+<p>Crystal Shore, Dream Coast</p>
+</div>
+
+<div class="card">
+<h3>🕰 Best Time</h3>
+<p>Sunrise, sunset, or quiet midnight hours</p>
+</div>
+
+<div class="card">
+<h3>🍹 Signature Drink</h3>
+<p>Blue Lagoon Lemonade</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>🌊 Ocean Dreams | Breathe deeply, float softly, dream freely.</p>
+</footer>
+
+<script>
+for(let i=0;i<45;i++){
+let bubble=document.createElement("div");
+bubble.className="bubble";
+bubble.style.left=Math.random()*100+"vw";
+bubble.style.width=Math.random()*25+10+"px";
+bubble.style.height=bubble.style.width;
+bubble.style.animationDelay=Math.random()*8+"s";
+bubble.style.animationDuration=Math.random()*7+6+"s";
+document.body.appendChild(bubble);
+}
+
+function saveNote(){
+let note=document.getElementById("note").value;
+
+if(note.trim()===""){
+alert("Please write something first 🌊");
+}else{
+alert("Your ocean note has been saved 💙");
+}
+}
+</script>
+
+</body>
+</html>
